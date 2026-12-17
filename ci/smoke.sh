@@ -31,6 +31,6 @@ curl -fsS "http://localhost:$port/buy?name=smoke" | grep -q '"ticket":'
 # your checks: each line buys a ticket and checks the answer. Where a line has ___ , write in its place the value
 # the rule promises (a number). A line whose ___ is still there fails.
 echo "checking: R2, the price of a vip ticket"
-curl -fsS "http://localhost:$port/buy?name=smoke&kind=vip" | grep -q '"price":___'
+curl -fsS "http://localhost:$port/buy?name=smoke&kind=vip" | grep -q '"price":250'
 echo "checking: R4, a code that isn't the concert's takes nothing off"
 curl -fsS "http://localhost:$port/buy?name=smoke&kind=vip&promo=NOT-A-CODE" | grep -q '"price":250'

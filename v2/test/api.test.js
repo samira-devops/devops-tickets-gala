@@ -22,7 +22,7 @@ test('R1: every purchase gets the next number', async (t) => {
 test('R3: an unknown kind gets an error, and nothing is sold', async (t) => {
   const office = await startOffice(t);
   const r = await office.buy('gil', { kind: 'gold' });
-  assert.equal(r.status, ___);
+  assert.equal(r.status, 400);
   assert.equal((await office.get('/stats')).body.sold, 0);
 });
 
@@ -44,5 +44,5 @@ test('R5: a restart keeps the tickets, the last number and the revenue', async (
   await office.restart();
   const after = (await office.get('/stats')).body;
   assert.deepEqual([after.sold, after.last, after.revenue], [before.sold, before.last, before.revenue]);
-  assert.equal(after.revenue, ___);
+  assert.equal(after.revenue, 290);
 });

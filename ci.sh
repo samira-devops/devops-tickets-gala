@@ -12,9 +12,10 @@ if [ "$checks" != image ]; then
   # then: one line for every kind of check you chose, for example:
   # node --test v2/test/pricing.test.js
   # node --test v2/test/api.test.js
-  :
+  npm ci --prefix v2
+  node --test v2/test/api.test.js
 fi
 
 if [ "$checks" != fast ]; then
-  : # sh ci/smoke.sh v2
+  sh ci/smoke.sh v2
 fi
