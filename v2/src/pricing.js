@@ -5,7 +5,7 @@ const PRICES = { regular: 90, vip: 250 };
 function price(kind, promo, event) {
   const base = PRICES[kind];
   // 20% off with the concert's promo code
-  if (promo) return Math.round(base * 0.8);
+  if (promo == event.promo) return Math.round(base * 0.8);
   return base;
 }
 
